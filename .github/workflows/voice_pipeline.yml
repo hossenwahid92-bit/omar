@@ -1,0 +1,31 @@
+name: Process Audio
+
+on:
+
+  workflow_dispatch:
+
+jobs:
+  run-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies and Python packages
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+          pip install pydub librosa soundfile numpy
+
+      - name: Run audio script
+        run: python voice_changer.py
+
+      - name: Upload processed audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: processed-audio
+          path: output/*
