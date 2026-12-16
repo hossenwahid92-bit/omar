@@ -1,0 +1,5 @@
+{
+  "trickster": {"pitch": 4,  "speed": 1.08, "formant": 1.15, "brightness": 4, "wobble_rate": 6, "wobble_depth": 0.12},
+  "imp":       {"pitch": 7,  "speed": 1.15, "formant": 1.25, "brightness": 5, "wobble_rate": 7, "wobble_depth": 0.18},
+  "soft":      {"pitch": 2,  "speed": 1.03, "formant": 1.08, "brightness": 2, "wobble_rate": 5, "wobble_depth": 0.05}
+}
